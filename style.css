@@ -120,7 +120,7 @@ html[data-theme="dark"] .skip{color:var(--paper)}
   .gbtn:hover{background:var(--ink);color:var(--paper)}
   .gbtn.solid{background:var(--ink);color:var(--paper)}
   .gbtn.solid:hover{background:transparent;color:var(--ink)}
-  .canvas-wrap{position:relative;overflow:hidden;background:linear-gradient(180deg,#2A211C 0%, #3A2E25 58%, #4A3423 100%)}
+  .canvas-wrap{position:relative;overflow:hidden;background:linear-gradient(180deg,#3AA465 0%, #267A48 100%)}
   canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 
   .overlay{
