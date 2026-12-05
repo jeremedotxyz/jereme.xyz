@@ -79,7 +79,7 @@
 
       <div class="board" aria-label="Leaderboard">
         <div class="board-head">
-          <h3>top 10.</h3>
+          <h3>top 8. like myspace.</h3>
           <span class="board-note" id="boardNote">no scores yet — finish a run to take a spot</span>
         </div>
         <div class="board-cols">
@@ -204,8 +204,8 @@
   }
   function renderBoard(){
     boardLeft.innerHTML=''; boardRight.innerHTML='';
-    for(let i=0;i<5;i++) boardLeft.appendChild(boardRow(board[i], i+1));
-    for(let i=5;i<10;i++) boardRight.appendChild(boardRow(board[i], i+1));
+    for(let i=0;i<4;i++) boardLeft.appendChild(boardRow(board[i], i+1));
+    for(let i=4;i<8;i++) boardRight.appendChild(boardRow(board[i], i+1));
     boardNote.textContent = board.length
       ? (sharedMode
           ? board.length+' score'+(board.length===1?'':'s')+' on the shared board'
