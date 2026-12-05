@@ -373,16 +373,50 @@
     g.addColorStop(0,'#3AA465'); g.addColorStop(0.62,'#31955A'); g.addColorStop(1,'#267A48');
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#1C1511';
+    const spineCols=['#131313','#2F7EA6','#7A4FD0','#E9A426'];
+    function drawSpine(x, base, w, h, col, lean){
+      ctx.save();
+      ctx.translate(x+w/2, base);
+      ctx.rotate(lean);
+      // sleeve body in the tier color
+      ctx.fillStyle=col;
+      ctx.fillRect(-w/2, -h, w, h);
+      // vertical edge highlight down the left edge, like light catching a sleeve edge
+      ctx.fillStyle='rgba(255,255,255,0.26)';
+      ctx.fillRect(-w/2+1, -h+1, 2, h-2);
+      // soft shade down the right edge for depth
+      ctx.fillStyle='rgba(0,0,0,0.20)';
+      ctx.fillRect(w/2-2, -h+1, 1.5, h-2);
+      // small cream label block near the top of the spine
+      ctx.fillStyle='#FFF6DC';
+      ctx.fillRect(-w/2+2, -h+4, w-4, 8);
+      ctx.strokeStyle='rgba(0,0,0,0.28)';
+      ctx.lineWidth=0.5;
+      ctx.strokeRect(-w/2+2, -h+4, w-4, 8);
+      // thin text lines printed on the spine, plus a band near the foot
+      ctx.fillStyle = col==='#E9A426' ? 'rgba(74,44,0,0.60)' : 'rgba(255,255,255,0.55)';
+      ctx.fillRect(-w/2+2, -h+17, w-4, 1.3);
+      ctx.fillRect(-w/2+2, -h+21, w-5, 1.3);
+      ctx.fillRect(-w/2+2, -7, w-4, 1.3);
+      // thin darker outline so each sleeve reads as its own object
+      ctx.strokeStyle='rgba(0,0,0,0.62)';
+      ctx.lineWidth=1;
+      ctx.strokeRect(-w/2+0.5, -h+0.5, w-1, h-1);
+      ctx.restore();
+    }
     for(let row=0; row<3; row++){
       const y=34+row*92;
+      ctx.fillStyle='#1C1511';
       ctx.fillRect(22,y+54,W-44,8);
       let si=0;
       for(let x=34; x<W-50; x+=16){
-        const h=38+((x*7+row*31)%14);
-        const cols=['#131313','#2F7EA6','#7A4FD0','#E9A426'];
-        ctx.fillStyle=cols[(si+row)%cols.length];
+        const h=36+((si*13+row*29)%20);
+        const col=spineCols[(si+row)%spineCols.length];
+        let lean=0;
+        if(si===10+row*9) lean=0.075;
+        else if(si===34-row*5) lean=-0.055;
+        drawSpine(x, y+54, 11, h, col, lean);
         si++;
-        ctx.fillRect(x, y+54-h, 10, h);
       }
       ctx.fillStyle='#1C1511';
     }
