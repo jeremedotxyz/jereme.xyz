@@ -108,5 +108,4 @@ html[data-theme="dark"] .skip{color:var(--paper)}
 #listening .holly-garland{display:flex;align-items:center;gap:14px;margin:26px 0 4px}
 #listening .holly-garland::before,#listening .holly-garland::after{content:"";flex:1;border-top:1px solid var(--line)}
 #listening .holly-garland svg{width:120px;height:34px;flex:none}
-#listening .holly-corner{position:absolute;top:6px;right:0;width:64px;height:52px;transform:scaleX(-1);pointer-events:none}
-@media(max-width:580px){#listening .holly-corner{width:48px;height:40px}#listening h2 .holly-sprig{width:36px;height:30px}}
+@media(max-width:580px){#listening h2 .holly-sprig{width:36px;height:30px}}
