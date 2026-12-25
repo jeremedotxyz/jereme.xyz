@@ -63,8 +63,8 @@
 @media(prefers-reduced-motion:reduce){.menu-lines>span{transition:none}}
 
 @media(max-width:580px){
- .footer-links{flex-wrap:nowrap;justify-content:space-between;gap:2px;font-size:clamp(8px,2.95vw,10px)}
- .footer-links>a{white-space:nowrap;flex-shrink:0}
+ .footer-links{flex-wrap:wrap;gap:10px 20px;font-size:11px}
+ .footer-links .footer-address{flex-basis:100%;margin-left:0;text-align:right}
 }
 
 .page-contact .contact-layout{display:block;max-width:664px}
