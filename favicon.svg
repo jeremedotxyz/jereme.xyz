@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title id="title">jereme.xyz mark</title>
-  <rect width="512" height="512" fill="#f3f3f5"/>
-  <g fill="#09090a" transform="translate(256 256) skewX(-12) translate(-256 -256)">
-    <rect x="166" y="84" width="72" height="150"/>
-    <rect x="274" y="84" width="72" height="150"/>
-    <rect x="166" y="278" width="72" height="150"/>
-    <rect x="274" y="278" width="72" height="150"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0b2a8a"/>
+  <g transform="translate(10.2 10.2) scale(1.82)" fill="none" stroke="#f4f7ff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>
   </g>
 </svg>
