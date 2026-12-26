@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>saved copy — jereme.xyz</title>
+<style>
+:root{--paper:#f7f4ee;--ink:#171717;--muted:#5c584f;--line:#17171722}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Helvetica,Arial,sans-serif}
+a{color:inherit}
+.wrap{width:min(84%,920px);margin:0 auto;padding:48px 0 80px}
+h1{font-weight:400;letter-spacing:-.04em;font-size:clamp(36px,6vw,64px);margin:0 0 8px}
+.note{color:var(--muted);margin:0 0 36px}
+nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 40px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:.2em}
+section{margin:0 0 48px}
+h2{font-weight:500;font-size:28px;letter-spacing:-.03em;margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+.block{margin:0 0 10px}
+.block.time,.block.small{color:var(--muted);font-size:14px}
+.block.h1,.block.h2,.block.h3{font-weight:500;margin-top:22px}
+.block.link a{text-underline-offset:.18em}
+.home{display:inline-block;margin-bottom:28px;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home" href="index.html">soon.</a>
+<h1>saved copy.</h1>
+<p class="note">copy and data from the restart point, kept for the full site.</p>
+<nav id="pages" aria-label="Saved pages"></nav>
+<div id="copy"></div>
+</main>
+<script>
+const pagesNav = document.getElementById('pages');
+const copy = document.getElementById('copy');
+const skip = new Set(['skip to content', '[ home ]', '[ work ]', '[ about ]', '[ contact ]', '[', ']', 'home', 'work', 'about', 'contact', 'jereme.xyz', '↗']);
+
+function show(page) {
+  copy.replaceChildren();
+  const section = document.createElement('section');
+  const h = document.createElement('h2');
+  h.textContent = page.title || page.file;
+  const meta = document.createElement('p');
+  meta.className = 'meta';
+  meta.textContent = page.file + (page.description ? ' — ' + page.description : '');
+  section.append(h, meta);
+  let last = '';
+  for (const block of page.blocks) {
+    const text = (block.text || '').trim();
+    if (!text || skip.has(text) || text === last) continue;
+    last = text;
+    const row = document.createElement('p');
+    row.className = 'block ' + block.type;
+    if (block.type === 'link' && block.href) {
+      const a = document.createElement('a');
+      a.href = block.href;
+      a.textContent = text;
+      row.append(a);
+    } else {
+      row.textContent = block.datetime ? text : text;
+    }
+    section.append(row);
+  }
+  copy.append(section);
+  for (const a of pagesNav.querySelectorAll('a')) {
+    a.toggleAttribute('aria-current', a.dataset.file === page.file);
+  }
+}
+
+fetch('saved-copy.json').then(r => r.json()).then(data => {
+  for (const page of data.pages) {
+    const a = document.createElement('a');
+    a.href = '#' + page.file;
+    a.dataset.file = page.file;
+    a.textContent = page.file.replace('.html', '');
+    a.addEventListener('click', ev => {
+      ev.preventDefault();
+      show(page);
+      history.replaceState(null, '', '#' + page.file);
+    });
+    pagesNav.append(a);
+  }
+  const wanted = location.hash.slice(1);
+  show(data.pages.find(p => p.file === wanted) || data.pages[0]);
+}).catch(() => {
+  copy.textContent = 'saved copy could not be loaded.';
+});
+</script>
+</body>
+</html>
