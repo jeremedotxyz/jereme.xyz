@@ -143,7 +143,11 @@ def main():
     parser.add_argument('--feed-file', type=Path, help='Use a local RSS fixture for testing')
     args = parser.parse_args()
     source = args.homepage.read_text(encoding='utf-8')
-    if len(BLOCK.findall(source)) != 1:
+    blocks = BLOCK.findall(source)
+    if len(blocks) == 0:
+        print('No latest-post block; skipping Substack refresh.')
+        return
+    if len(blocks) != 1:
         raise ValueError('Expected exactly one latest-post block; refusing to publish')
     if args.feed_file:
         xml = args.feed_file.read_bytes()
