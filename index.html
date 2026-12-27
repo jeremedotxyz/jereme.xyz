@@ -95,15 +95,15 @@ function prepare(){
  const top=canvas.getBoundingClientRect().top;
  for(let i=0;i<count;i++){
   const X=ink[2*i],Y=ink[2*i+1],u=X/136,v=Y/133;
-  const eye=v>.225&&v<.301&&((u>.36&&u<.422)||(u>.58&&u<.638));
+  const wink=v>.225&&v<.301&&u>.58&&u<.638;
   const ax=(w-side)/2+(X+.5+(rng()-.5)*.34)*step,ay=top+h*.485+(Y-66+(rng()-.5)*.34)*step;
-  points.push({ax,ay,u,v,eye,energy:rng(),lag:.17*(1-v)+.115*rng(),radius:Math.max(.99,step*(.57+.36*rng())),curve:side*(rng()-.5)*.43,src:unit(i/count+.065*(rng()-.5))});
+  points.push({ax,ay,u,v,wink,energy:rng(),lag:.17*(1-v)+.115*rng(),radius:Math.max(.99,step*(.57+.36*rng())),curve:side*(rng()-.5)*.43,src:unit(i/count+.065*(rng()-.5))});
  }
 }
 function portrait(p,seconds){
  if(sampleSize!==w+':'+h)prepare();
  const c=skyCtx,top=canvas.getBoundingClientRect().top;
- const rise=ease((p-.02)/.66),still=ease((p-.6)/.4),bob=paused?0:still*1.85*sin(seconds*2.1),blink=paused?0:Math.exp(-Math.pow(((seconds%4.1)-1.96)/.064,2));
+ const rise=ease((p-.02)/.66),still=ease((p-.6)/.4),bob=paused?0:still*1.85*sin(seconds*2.1),wink=paused?0:Math.exp(-Math.pow(((seconds%4.1)-1.96)/.09,2));
  canvas.style.opacity=1-.928*rise;
  c.save();c.translate(0,bob);
  const header=key.getBoundingClientRect();c.fillStyle='#ffce49';c.globalAlpha=.98*rise;c.beginPath();c.arc(header.right+7,header.top+header.height*.79,Math.max(2,header.height*.044),0,tau);c.fill();
@@ -112,7 +112,7 @@ function portrait(p,seconds){
   const f=ease((p-a.lag)/.699);if(f<=0)continue;
   const src=samples[Math.floor(a.src*(len-1))]||[w*a.src,h/2],curve=4*f*(1-f);
   let x=src[0]*(1-f)+a.ax*f+curve*a.curve*.46,y=(src[1]+top)*(1-f)+a.ay*f+curve*a.curve;
-  if(a.eye)y+=(top+h*.485-31.5*Math.min(w*.705,h*.79,462)/136-y)*blink*.95;
+  if(a.wink)y+=(top+h*.485-31.5*Math.min(w*.705,h*.79,462)/136-y)*wink*.95;
   const alpha=(.57+.42*a.energy)*Math.min(1,f*5);c.fillStyle=f<.92?'#91e6ff':a.energy>.32?'#f5fbff':'#8edcff';
   c.globalAlpha=alpha;
   const r=a.radius*(.8+.2*f);c.fillRect(x-r*.5,y-r*.5,r,r);
