@@ -104,8 +104,9 @@
       }
       /* home section heads — same type, black to set them apart */
       #page-home h2 { color: var(--ink); }
-      /* work: fw/r first — head matches home section heads, blurb under it */
-      #page-work section[aria-label="fw/r"] h2 {
+      /* work: fw/r first, previous underneath — heads match home section heads */
+      #page-work section[aria-label="fw/r"] h2,
+      #page-work section[aria-label="previous"] h2 {
         font-size: 22px; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px;
       }
       #page-work section[aria-label="fw/r"] h2 .current {
@@ -358,6 +359,10 @@
             <li><a href="https://jereme.xyz/documents/portland_max_poc.pdf"><span class="t">Portland TriMet</span><span class="y">2019/2022</span><span class="d">multi-layer lidar sensor fusion for trimet max light rail — adaptive perception, evidential decision logic, and graded automated braking across all five max lines, with phase 1 on the downtown transit mall and the n interstate ave corridor.</span><span class="m">pdf</span></a></li>
             <li><a href="https://jereme.xyz/documents/abstract.pdf"><span class="t">abstract lidar</span><span class="d">multi-layer lidar-based passenger and pedestrian avoidance for light rail vehicles in mixed-traffic urban corridors — a sensor fusion framework with adaptive track-region segmentation, evidential decision logic, and graded automated braking. 187 m mean track-region extraction, 97.2% vulnerable-road-user detection in daylight, false positives cut 92.6%.</span><span class="m">pdf</span></a></li>
           </ul>
+        </section>
+
+        <section aria-label="previous">
+          <h2>previous.</h2>
         </section>
 
       </div>
