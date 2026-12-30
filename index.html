@@ -113,7 +113,17 @@
       }
       .blurb { color: var(--gray); font-size: 17px; max-width: 32em; }
       .blurb strong { color: var(--ink); font-weight: 500; }
-      #page-work .rows { margin-top: 36px; }
+      /* work: the pdfs live underneath fw/r — one company's projects,
+         not peers. no divider lines, smaller type than the fw/r head
+         and blurb so the hierarchy reads that way. */
+      #page-work .rows { margin-top: 28px; }
+      #page-work .rows li { border-top: 0; }
+      #page-work .rows li:last-child { border-bottom: 0; }
+      #page-work .rows a { padding: 14px 0; }
+      #page-work .rows .t { font-size: 16px; }
+      #page-work .rows .y { font-size: 14px; }
+      #page-work .rows .d { font-size: 15px; }
+      #page-work .rows .m { font-size: 13px; }
       /* listening / clanking / dispatch heads: one size, above their entries */
       #page-home section[aria-label="now listening"] h2,
       #page-home section[aria-label="currently clanking"] h2,
