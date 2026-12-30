@@ -181,21 +181,15 @@
         text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;
         word-break: break-all;
       }
-      .plain-links { margin-top: 16px; font-size: 16px; color: var(--gray); line-height: 2; }
-      .plain-links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
-      .plain-links a:hover { color: var(--ink); text-decoration-color: var(--ink); }
-
-      /* socials: the actual logos, all black, one left-aligned row just above the footer */
-      .socials { margin-top: 72px; }
+      /* socials: the actual logos, all black, one left-aligned row in the footer — same on every page */
+      .socials { margin-top: 0; }
       .socials ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-left: -6px; }
       .socials a { display: inline-flex; padding: 6px; color: var(--ink); }
       .socials svg { display: block; width: 24px; height: 24px; }
       .socials a:hover svg { opacity: 0.72; }
 
-      footer { margin-top: 120px; padding-top: 24px; padding-bottom: 56px; }
-      /* home: socials + footer read as one closing block */
-      body[data-route="home"] footer { margin-top: 20px; }
-      footer .line { font-size: 15px; color: var(--gray); }
+      footer { padding-top: 72px; padding-bottom: 56px; }
+      footer .line { margin-top: 44px; font-size: 15px; color: var(--gray); }
       footer .fine { margin-top: 6px; font-size: 14px; color: var(--faint); }
 
       @media (max-width: 600px) {
@@ -209,11 +203,9 @@
         .albums { grid-template-columns: repeat(3, 1fr); }
         .more a, .back a { display: inline-block; padding: 10px 0; margin: -10px 0; }
         .pager a { padding: 12px 10px; margin: -8px -10px; }
-        .plain-links { line-height: 2.4; }
-        .socials { margin-top: 56px; }
+        footer { padding-top: 56px; }
         .socials ul { gap: 2px; margin-left: -10px; }
         .socials a { padding: 10px; }
-        footer { margin-top: 88px; }
       }
     </style>
     <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}</style></noscript>
@@ -290,17 +282,6 @@
           <p class="more"><a href="https://jeremedotxyz.substack.com/">substack</a></p>
         </section>
 
-        <section class="socials" aria-label="socials">
-          <ul>
-            <li><a href="https://www.instagram.com/jeremedotxyz/" aria-label="instagram" title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.35" fill="currentColor"/></svg></a></li>
-            <li><a href="https://twitter.com/jeremedotxyz" aria-label="twitter" title="twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59l-.047-.02z"/></svg></a></li>
-            <li><a href="https://www.threads.com/@jeremedotxyz" aria-label="threads" title="threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li>
-            <li><a href="https://open.spotify.com/user/n33yr4uhw04g512be8lr9vq72?si=5bea2ec5c310486b" aria-label="spotify" title="spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M6.3 9.6Q12 7.8 17.7 10.4" stroke-width="1.9"/><path d="M7.1 12.8Q12 11.3 16.9 13.4" stroke-width="1.6"/><path d="M7.8 15.7Q12 14.5 16.2 16.2" stroke-width="1.4"/></g></svg></a></li>
-            <li><a href="https://github.com/jeremedotxyz" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-            <li><a href="https://www.youtube.com/@jeremedotxyz" aria-label="youtube" title="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="5" width="21.6" height="14" rx="4" fill="currentColor"/><path d="M10.1 9.2v5.6L15.2 12z" fill="#fff"/></svg></a></li>
-            <li><a href="https://jeremedotxyz.substack.com/" aria-label="substack" title="substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="translate(2.4 2.4) scale(0.8)" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li>
-          </ul>
-        </section>
       </div>
 
       <!-- ============ WORK ============ -->
@@ -387,19 +368,21 @@
           </div>
         </section>
 
-        <section aria-label="elsewhere">
-          <h2>elsewhere</h2>
-          <p class="plain-links">
-            <a href="https://github.com/jeremedotxyz">github</a><br />
-            <a href="https://jeremedotxyz.substack.com/">substack</a><br />
-            <a href="https://www.youtube.com/@jeremedotxyz">youtube</a><br />
-            <a href="https://www.instagram.com/jeremedotxyz/">instagram</a>
-          </p>
-        </section>
       </div>
     </main>
 
     <footer class="col">
+      <section class="socials" aria-label="socials">
+        <ul>
+          <li><a href="https://www.instagram.com/jeremedotxyz/" aria-label="instagram" title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.35" fill="currentColor"/></svg></a></li>
+          <li><a href="https://twitter.com/jeremedotxyz" aria-label="twitter" title="twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59l-.047-.02z"/></svg></a></li>
+          <li><a href="https://www.threads.com/@jeremedotxyz" aria-label="threads" title="threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li>
+          <li><a href="https://open.spotify.com/user/n33yr4uhw04g512be8lr9vq72?si=5bea2ec5c310486b" aria-label="spotify" title="spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M6.3 9.6Q12 7.8 17.7 10.4" stroke-width="1.9"/><path d="M7.1 12.8Q12 11.3 16.9 13.4" stroke-width="1.6"/><path d="M7.8 15.7Q12 14.5 16.2 16.2" stroke-width="1.4"/></g></svg></a></li>
+          <li><a href="https://github.com/jeremedotxyz" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@jeremedotxyz" aria-label="youtube" title="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="5" width="21.6" height="14" rx="4" fill="currentColor"/><path d="M10.1 9.2v5.6L15.2 12z" fill="#fff"/></svg></a></li>
+          <li><a href="https://jeremedotxyz.substack.com/" aria-label="substack" title="substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="translate(2.4 2.4) scale(0.8)" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li>
+        </ul>
+      </section>
       <p class="line">jereme.xyz | 915 broadway st. vancouver, wa.</p>
     </footer>
 
