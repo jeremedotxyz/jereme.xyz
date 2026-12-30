@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <meta name="description" content="jereme.xyz — robots, systems, objects, and places." />
     <link rel="icon" href="favicon.svg?v=20261230" type="image/svg+xml" />
     <link rel="icon" href="favicon-32.png?v=20261230" sizes="32x32" type="image/png" />
@@ -26,9 +28,11 @@
       gtag('config', 'G-NTH4464X6R', { send_page_view: false });
     </script>
     <style>
-      /* jereme.xyz — minimal, left-aligned, light.
+      /* jereme.xyz — minimal, left-aligned.
          one column, lots of air, one door in.
-         robinson: outline only, no box, black on white. */
+         light or dark: mirrors the phone by default, switch
+         up top overrides it. robinson: outline only, no box,
+         black on white / white on black. */
       :root {
         color-scheme: light;
         --paper: #ffffff;
@@ -36,7 +40,43 @@
         --gray: #6e6e73;
         --faint: #a1a1a6;
         --line: #e6e6e8;
+        --flash: #f5f5f7;
+        --signature-filter: none;
+        --knob-x: 0px;
+        --sun: var(--paper);
+        --moon: var(--faint);
         --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      /* dark palette — two selectors, same values, keep in sync:
+         the media query mirrors the phone (even with no js),
+         [data-theme="dark"] is the switch overriding a light phone. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --paper: #000000;
+          --ink: #f5f5f7;
+          --gray: #a1a1a6;
+          --faint: #86868b;
+          --line: #2c2c2e;
+          --flash: #1c1c1e;
+          --signature-filter: brightness(0) invert(1);
+          --knob-x: 24px;
+          --sun: var(--faint);
+          --moon: var(--paper);
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #000000;
+        --ink: #f5f5f7;
+        --gray: #a1a1a6;
+        --faint: #86868b;
+        --line: #2c2c2e;
+        --flash: #1c1c1e;
+        --signature-filter: brightness(0) invert(1);
+        --knob-x: 24px;
+        --sun: var(--faint);
+        --moon: var(--paper);
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -46,6 +86,7 @@
         font-weight: 400; -webkit-font-smoothing: antialiased;
         -webkit-tap-highlight-color: transparent;
         text-align: left;
+        transition: background-color 0.25s ease, color 0.25s ease;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       ::selection { background: var(--ink); color: var(--paper); }
@@ -65,9 +106,12 @@
         padding-right: max(24px, env(safe-area-inset-right, 0px));
       }
 
-      /* nav: plain text, left */
-      header { padding-top: 40px; }
-      nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+      /* nav: plain text, left. switch: top right. */
+      header {
+        padding-top: 40px; display: flex; align-items: flex-start;
+        justify-content: space-between; gap: 12px 24px;
+      }
+      nav { display: flex; flex-wrap: wrap; gap: 8px 28px; flex: 1 1 auto; min-width: 0; }
       nav a {
         font-size: 15px; color: var(--gray); text-decoration: none;
         padding: 4px 0;
@@ -77,6 +121,32 @@
         color: var(--ink);
         text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
       }
+
+      /* the switch: a pill, sun on the left, moon on the right,
+         ink knob slides to whichever mode you're in. the icon
+         under the knob turns paper-colored so it stays visible. */
+      .theme-switch {
+        flex: none; appearance: none; background: none; border: 0;
+        padding: 8px; margin: -8px -8px -8px 0; cursor: pointer;
+        color: inherit; font: inherit; -webkit-tap-highlight-color: transparent;
+      }
+      .theme-switch .track {
+        position: relative; display: flex; align-items: center;
+        justify-content: space-between; width: 52px; height: 28px;
+        padding: 0 7px; border: 1px solid var(--line); border-radius: 999px;
+        transition: border-color 0.25s ease;
+      }
+      .theme-switch:hover .track { border-color: var(--faint); }
+      .theme-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 999px; }
+      .theme-switch .knob {
+        position: absolute; left: 2px; top: 2px; width: 22px; height: 22px;
+        border-radius: 50%; background: var(--ink);
+        transform: translateX(var(--knob-x));
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+      }
+      .theme-switch svg { position: relative; z-index: 1; display: block; width: 13px; height: 13px; }
+      .theme-switch .icon-sun { color: var(--sun); }
+      .theme-switch .icon-moon { color: var(--moon); }
 
       main { padding-top: 72px; }
       .page[hidden] { display: none; }
@@ -241,7 +311,7 @@
       .rows .row.with-thumb { display: flex; gap: 18px; align-items: center; }
       .rows .thumb { width: 56px; height: 56px; object-fit: cover; flex: none; }
       .rows li { transition: background-color 0.6s ease; }
-      .rows li.flash { background-color: #f5f5f7; }
+      .rows li.flash { background-color: var(--flash); }
       .album .t { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
       .album .m { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); line-height: 1.4; }
 
@@ -289,13 +359,17 @@
         margin-top: 28px; color: var(--gray); font-style: italic;
       }
       #page-about .signature { margin-top: 48px; }
-      #page-about .signature img { width: 220px; max-width: 70vw; height: auto; }
+      #page-about .signature img { width: 220px; max-width: 70vw; height: auto; filter: var(--signature-filter); }
 
       /* socials: the actual logos, all black, one left-aligned row in the footer — same on every page */
       .socials { margin-top: 0; }
       .socials ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-left: -6px; }
       .socials a { display: inline-flex; padding: 6px; color: var(--ink); }
       .socials svg { display: block; width: 24px; height: 24px; }
+      /* spotify / youtube cutouts are paper-colored, not white,
+         so they survive the logo flipping to white in dark mode */
+      .socials .cutout { fill: var(--paper); }
+      .socials .cutout-stroke { stroke: var(--paper); }
       .socials a:hover svg { opacity: 0.72; }
 
       footer { padding-top: 72px; padding-bottom: 56px; }
@@ -305,7 +379,7 @@
       @media (max-width: 600px) {
         body { font-size: 16px; }
         header { padding-top: 28px; }
-        nav { gap: 6px 22px; }
+        nav { gap: 6px 18px; }
         /* thumb-sized tap targets, same visual spacing */
         nav a { padding: 12px 0; margin: -8px 0; }
         main { padding-top: 52px; }
@@ -322,8 +396,12 @@
         .socials ul { gap: 2px; margin-left: -10px; }
         .socials a { padding: 10px; }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        body, .theme-switch .track, .theme-switch .knob { transition: none; }
+      }
     </style>
-    <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}</style></noscript>
+    <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}.theme-switch{display:none}</style></noscript>
   </head>
   <body data-route="home">
     <a class="skip" href="#main">skip to content</a>
@@ -336,6 +414,13 @@
         <a href="#about" data-route="about">about</a>
         <a href="#contact" data-route="contact">contact</a>
       </nav>
+      <button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label="switch to dark mode" title="switch to dark mode">
+        <span class="track" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>
+          <span class="knob"></span>
+        </span>
+      </button>
     </header>
 
     <main id="main" class="col">
@@ -551,9 +636,9 @@
           <li><a href="https://www.instagram.com/jeremedotxyz/" aria-label="instagram" title="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.35" fill="currentColor"/></svg></a></li>
           <li><a href="https://twitter.com/jeremedotxyz" aria-label="twitter" title="twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59l-.047-.02z"/></svg></a></li>
           <li><a href="https://www.threads.com/@jeremedotxyz" aria-label="threads" title="threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></li>
-          <li><a href="https://open.spotify.com/user/n33yr4uhw04g512be8lr9vq72?si=5bea2ec5c310486b" aria-label="spotify" title="spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M6.3 9.6Q12 7.8 17.7 10.4" stroke-width="1.9"/><path d="M7.1 12.8Q12 11.3 16.9 13.4" stroke-width="1.6"/><path d="M7.8 15.7Q12 14.5 16.2 16.2" stroke-width="1.4"/></g></svg></a></li>
+          <li><a href="https://open.spotify.com/user/n33yr4uhw04g512be8lr9vq72?si=5bea2ec5c310486b" aria-label="spotify" title="spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><g class="cutout-stroke" fill="none" stroke-linecap="round"><path d="M6.3 9.6Q12 7.8 17.7 10.4" stroke-width="1.9"/><path d="M7.1 12.8Q12 11.3 16.9 13.4" stroke-width="1.6"/><path d="M7.8 15.7Q12 14.5 16.2 16.2" stroke-width="1.4"/></g></svg></a></li>
           <li><a href="https://github.com/jeremedotxyz" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-          <li><a href="https://www.youtube.com/@jeremedotxyz" aria-label="youtube" title="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="5" width="21.6" height="14" rx="4" fill="currentColor"/><path d="M10.1 9.2v5.6L15.2 12z" fill="#fff"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@jeremedotxyz" aria-label="youtube" title="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="5" width="21.6" height="14" rx="4" fill="currentColor"/><path class="cutout" d="M10.1 9.2v5.6L15.2 12z"/></svg></a></li>
           <li><a href="https://jeremedotxyz.substack.com/" aria-label="substack" title="substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="translate(2.4 2.4) scale(0.8)" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li>
         </ul>
       </section>
@@ -772,6 +857,42 @@
           else if (e.key === "ArrowLeft") step(-1);
           else if (e.key === "ArrowRight") step(1);
         });
+      })();
+    </script>
+    <script>
+      /* light / dark: mirror the phone by default — the css media
+         query does that on its own, even before this runs. the
+         switch up top overrides it for this visit; flip back to
+         whatever the phone is doing and it goes back to mirroring. */
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById("theme-switch");
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var override = false;
+        function systemTheme() { return mq.matches ? "dark" : "light"; }
+        function currentTheme() { return root.getAttribute("data-theme") || systemTheme(); }
+        function apply(theme) {
+          root.setAttribute("data-theme", theme);
+          var next = theme === "dark" ? "light" : "dark";
+          button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          button.setAttribute("aria-label", "switch to " + next + " mode");
+          button.title = "switch to " + next + " mode";
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+          });
+        }
+        apply(systemTheme());
+        button.addEventListener("click", function () {
+          var next = currentTheme() === "dark" ? "light" : "dark";
+          override = next !== systemTheme();
+          apply(next);
+        });
+        function onSystemChange() {
+          if (!override) apply(systemTheme());
+          else if (systemTheme() === currentTheme()) override = false;
+        }
+        if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
       })();
     </script>
   </body>
