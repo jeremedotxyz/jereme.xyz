@@ -108,6 +108,9 @@
       #page-work section[aria-label="fw/r"] h2 {
         font-size: 22px; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px;
       }
+      #page-work section[aria-label="fw/r"] h2 .current {
+        margin-left: 6px; color: var(--faint); font-size: 15px; font-weight: 400; letter-spacing: 0;
+      }
       .blurb { color: var(--gray); font-size: 17px; max-width: 32em; }
       .blurb strong { color: var(--ink); font-weight: 500; }
       #page-work .rows { margin-top: 36px; }
@@ -132,6 +135,7 @@
       }
       .rows a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
       .rows .t { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+      .rows .y { margin-left: 10px; color: var(--faint); font-size: 15px; }
       .rows .d { display: block; margin-top: 3px; color: var(--gray); font-size: 16px; max-width: 32em; }
       .rows .m { display: block; margin-top: 6px; color: var(--faint); font-size: 14px; }
 
@@ -333,18 +337,16 @@
       <div class="page" data-page="work" id="page-work" hidden>
         <section aria-label="work">
           <h1>the work, <span class="dim">indexed.</span></h1>
-          <p class="lede">status and dates on everything. no pitch.</p>
         </section>
 
         <section aria-label="fw/r">
-          <h2>fw/r</h2>
+          <h2>fw/r <span class="current">(current)</span></h2>
           <p class="blurb"><strong>established 2019.</strong> specializing in robotics and LiDAR, plus applied boutique frontier artificial intelligence and large language models — for <strong>public transportation systems and government agencies</strong>. light-rail safety, perception, and evidence transit agencies and the governments that run them can actually use.</p>
           <ul class="rows">
-            <li><a href="https://jereme.xyz/documents/fw-r_SEPTA_LiDAR_POC_Proposal.pdf"><span class="t">Pennsylvania SEPTA</span><span class="d">multi-layer lidar sensor fusion for septa light-rail operations — passive hazard detection, route-region segmentation, and safety assurance for philadelphia trolley corridors, starting with the route 34 surface segment. a two-vehicle, passive-only proof of concept: no brake authority, evidence first.</span><span class="m">pdf</span></a></li>
-            <li><a href="https://jereme.xyz/documents/lidar_seattle_poc.pdf"><span class="t">Seattle King County</span><span class="d">multi-layer lidar sensor fusion for sound transit link light rail — adaptive track-region segmentation, evidential decision logic, and graded automated braking across the seattle&ndash;bellevue&ndash;redmond corridor, with the rainier valley at-grade segment first.</span><span class="m">pdf</span></a></li>
-            <li><a href="https://jereme.xyz/documents/portland_max_poc.pdf"><span class="t">Portland TriMet</span><span class="d">multi-layer lidar sensor fusion for trimet max light rail — adaptive perception, evidential decision logic, and graded automated braking across all five max lines, with phase 1 on the downtown transit mall and the n interstate ave corridor.</span><span class="m">pdf</span></a></li>
-            <li><a href="https://jereme.xyz/documents/abstract.pdf"><span class="t">abstract lidar</span><span class="d">the abstract, on its own.</span><span class="m">pdf</span></a></li>
-            <li><a href="https://jereme.xyz/documents/sadie_llm_harness_poc.pdf"><span class="t">sadie llm harness</span><span class="d">proof of concept.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/fw-r_SEPTA_LiDAR_POC_Proposal.pdf"><span class="t">Pennsylvania SEPTA</span><span class="y">2026</span><span class="d">multi-layer lidar sensor fusion for septa light-rail operations — passive hazard detection, route-region segmentation, and safety assurance for philadelphia trolley corridors, starting with the route 34 surface segment. a two-vehicle, passive-only proof of concept: no brake authority, evidence first.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/lidar_seattle_poc.pdf"><span class="t">Seattle King County</span><span class="y">2026</span><span class="d">multi-layer lidar sensor fusion for sound transit link light rail — adaptive track-region segmentation, evidential decision logic, and graded automated braking across the seattle&ndash;bellevue&ndash;redmond corridor, with the rainier valley at-grade segment first.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/portland_max_poc.pdf"><span class="t">Portland TriMet</span><span class="y">2019/2022</span><span class="d">multi-layer lidar sensor fusion for trimet max light rail — adaptive perception, evidential decision logic, and graded automated braking across all five max lines, with phase 1 on the downtown transit mall and the n interstate ave corridor.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/abstract.pdf"><span class="t">abstract lidar</span><span class="d">multi-layer lidar-based passenger and pedestrian avoidance for light rail vehicles in mixed-traffic urban corridors — a sensor fusion framework with adaptive track-region segmentation, evidential decision logic, and graded automated braking. 187 m mean track-region extraction, 97.2% vulnerable-road-user detection in daylight, false positives cut 92.6%.</span><span class="m">pdf</span></a></li>
           </ul>
         </section>
 
