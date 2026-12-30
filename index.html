@@ -104,6 +104,13 @@
       }
       /* home section heads — same type, black to set them apart */
       #page-home h2 { color: var(--ink); }
+      /* work: fw/r first — head matches home section heads, blurb under it */
+      #page-work section[aria-label="fw/r"] h2 {
+        font-size: 22px; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 16px;
+      }
+      .blurb { color: var(--gray); font-size: 17px; max-width: 32em; }
+      .blurb strong { color: var(--ink); font-weight: 500; }
+      #page-work .rows { margin-top: 36px; }
       /* listening / clanking / dispatch heads: one size, above their entries */
       #page-home section[aria-label="now listening"] h2,
       #page-home section[aria-label="currently clanking"] h2,
@@ -327,6 +334,18 @@
         <section aria-label="work">
           <h1>the work, <span class="dim">indexed.</span></h1>
           <p class="lede">status and dates on everything. no pitch.</p>
+        </section>
+
+        <section aria-label="fw/r">
+          <h2>fw/r</h2>
+          <p class="blurb"><strong>faster with research</strong> is an ai research practice. robots, lidar, and hardware that works outside, where the weather has opinions.</p>
+          <ul class="rows">
+            <li><a href="https://jereme.xyz/documents/fw-r_SEPTA_LiDAR_POC_Proposal.pdf"><span class="t">pennsylvania</span><span class="d">septa lidar proof of concept proposal.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/lidar_seattle_poc.pdf"><span class="t">seattle</span><span class="d">lidar proof of concept.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/portland_max_poc.pdf"><span class="t">portland</span><span class="d">max proof of concept.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/abstract.pdf"><span class="t">abstract lidar</span><span class="d">the abstract, on its own.</span><span class="m">pdf</span></a></li>
+            <li><a href="https://jereme.xyz/documents/sadie_llm_harness_poc.pdf"><span class="t">sadie llm harness</span><span class="d">proof of concept.</span><span class="m">pdf</span></a></li>
+          </ul>
         </section>
 
       </div>
