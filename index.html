@@ -252,7 +252,7 @@
       #page-work .previous-icons .icon-meta { width: 40px; }
       #page-work .previous-icons .icon-amazon { width: 40px; }
       #page-work .previous-icons .icon-exxonmobil { width: 148px; }
-      /* listening / clanking / dispatch heads: one size, above their
+      /* listening / beep boop / dispatch heads: one size, above their
          entries. auto-sized: the type scales with the column so the
          whole title, date included, always sits on one line whatever
          the device — full 22px once there's room for it, easing down
@@ -261,12 +261,12 @@
          it is the fallback for anything that doesn't speak
          container units. */
       #page-home section[aria-label="now listening"],
-      #page-home section[aria-label="currently clanking"],
+      #page-home section[aria-label="beep boop"],
       #page-home section[aria-label="dispatch, occasionally"] {
         container-type: inline-size;
       }
       #page-home section[aria-label="now listening"] h2,
-      #page-home section[aria-label="currently clanking"] h2,
+      #page-home section[aria-label="beep boop"] h2,
       #page-home section[aria-label="dispatch, occasionally"] h2 {
         font-size: min(calc(4.1vw - 1px), 22px);
         font-size: min(4.5cqw, 22px);
@@ -496,7 +496,7 @@
          get the room. below this, everything stacks as before. */
       @media (min-width: 1024px) {
         /* home: intro beside the video, albums full width,
-           clanking and dispatch side by side underneath */
+           beep boop and dispatch side by side underneath */
         #page-home:not([hidden]) {
           display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
           column-gap: 32px;
@@ -504,7 +504,7 @@
         #page-home .hero { grid-column: 1 / 6; }
         #page-home figure.photo { grid-column: 6 / 13; margin-top: 6px; }
         #page-home section[aria-label="now listening"] { grid-column: 1 / 13; }
-        #page-home section[aria-label="currently clanking"] { grid-column: 1 / 7; }
+        #page-home section[aria-label="beep boop"] { grid-column: 1 / 7; }
         #page-home section[aria-label="dispatch, occasionally"] { grid-column: 7 / 13; }
         .albums { gap: 28px 20px; }
 
@@ -643,8 +643,8 @@
           <p class="more"><a href="#archives" data-route="archives">archives</a></p>
         </section>
 
-        <section aria-label="currently clanking">
-          <h2>currently clanking — updated <time datetime="2026-12-30">12.30.26</time></h2>
+        <section aria-label="beep boop">
+          <h2>beep boop — updated <time datetime="2026-12-30">12.30.26</time></h2>
           <ul class="rows">
             <li><a href="https://github.com/jeremedotxyz/terminal-eats"><span class="t">terminal-eats</span><span class="d">the best places to eat in us domestic airports. because airport food should not be a punishment.</span><span class="m"><time datetime="2026-12-11">12.11.26</time></span></a></li>
             <li><a href="https://github.com/jeremedotxyz/narwhal-delta"><span class="t">narwhal-delta</span><span class="d">traceable underwater survey comparison — shared-grid elevation change, uncertainty thresholds, and reproducible evidence bundles.</span><span class="m"><time datetime="2026-12-10">12.10.26</time></span></a></li>
