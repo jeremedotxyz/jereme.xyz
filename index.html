@@ -82,13 +82,25 @@
         --moon: var(--paper);
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      /* the page only scrolls one way: down. nothing gets to
+         push it sideways on a phone — no left/right swipe, the
+         column stays centered where it belongs. clip rather
+         than hidden so no scroll container is created (sticky
+         and fixed things keep working); hidden is the fallback
+         for anything too old to know clip. */
+      html {
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden; overflow-x: clip;
+        overscroll-behavior-x: none;
+      }
       body {
         margin: 0; background: var(--paper); color: var(--ink);
         font-family: var(--sans); font-size: 17px; line-height: 1.55;
         font-weight: 400; -webkit-font-smoothing: antialiased;
         -webkit-tap-highlight-color: transparent;
         text-align: left;
+        overflow-x: hidden; overflow-x: clip;
+        overscroll-behavior-x: none;
         transition: background-color 0.25s ease, color 0.25s ease;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
@@ -100,7 +112,7 @@
       img { display: block; max-width: 100%; height: auto; }
       .skip { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--ink); color: var(--paper); z-index: 30; }
       .skip:focus { width: auto; height: auto; margin: 0; clip-path: none; left: 12px; top: 12px; padding: 10px 16px; }
-      .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
       /* one column, centered on the page — text stays left-aligned
          inside it. wide enough that desktop reads as desktop, not
@@ -213,7 +225,7 @@
         letter-spacing: 0.02em;
       }
       #page-work .usecases {
-        display: grid; grid-template-columns: 1fr 1fr;
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 36px 40px; margin: 20px 0 0 28px;
       }
       #page-work .usecases a { display: block; text-decoration: none; }
@@ -256,8 +268,8 @@
       #page-home section[aria-label="now listening"] h2,
       #page-home section[aria-label="currently clanking"] h2,
       #page-home section[aria-label="dispatch, occasionally"] h2 {
-        font-size: min(calc(4.25vw - 1px), 22px);
-        font-size: min(4.7cqw, 22px);
+        font-size: min(calc(4.1vw - 1px), 22px);
+        font-size: min(4.5cqw, 22px);
         letter-spacing: -0.015em; margin-bottom: 16px;
         white-space: nowrap;
       }
@@ -293,7 +305,7 @@
          lightbox gallery. a single photo stays figure.photo. */
       figure.photo-row { margin-top: 56px; }
       figure.photo-row .photos {
-        display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
         gap: 14px; max-width: 660px;
       }
       .photo-thumb { display: block; cursor: zoom-in; aspect-ratio: 3 / 4; }
@@ -310,9 +322,9 @@
         padding-bottom: max(24px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         cursor: zoom-out;
       }
-      .lightbox figure { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+      .lightbox figure { display: flex; flex-direction: column; align-items: center; min-height: 0; max-width: 100%; }
       .lightbox img {
-        max-width: min(92vw, 900px); max-height: calc(100dvh - 190px);
+        max-width: min(100%, 900px); max-height: calc(100dvh - 190px);
         width: auto; height: auto; object-fit: contain;
       }
       .lightbox figcaption { margin-top: 12px; font-size: 14px; color: var(--faint); }
@@ -327,7 +339,7 @@
       /* now listening: six little squares, by albums — six across
          on desktop, three by three (two rows) on a phone */
       .albums {
-        display: grid; grid-template-columns: repeat(6, 1fr);
+        display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 24px 14px; margin-top: 20px;
       }
       .album img { width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -342,11 +354,12 @@
       .back a { color: var(--gray); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
       .back a:hover { color: var(--ink); text-decoration-color: var(--ink); }
       .rows .row.with-thumb { display: flex; gap: 18px; align-items: center; }
+      .rows .row.with-thumb > * { min-width: 0; }
       .rows .thumb { width: 56px; height: 56px; object-fit: cover; flex: none; }
       .rows li { transition: background-color 0.6s ease; }
       .rows li.flash { background-color: var(--flash); }
-      .album .t { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
-      .album .m { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); line-height: 1.4; }
+      .album .t { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
+      .album .m { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); line-height: 1.4; overflow-wrap: break-word; }
 
 
       /* archives pagination: five weeks a page, next / previous */
@@ -377,7 +390,7 @@
          message, send. the snark lives in the labels, nowhere
          else — no numbered lines, no pills, no progress bar. */
       #page-contact .contact-form { margin-top: 48px; max-width: 640px; }
-      #page-contact .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      #page-contact .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
       #page-contact .field { margin-top: 28px; }
       #page-contact .form-row .field { margin-top: 0; }
       #page-contact .field label {
@@ -464,7 +477,7 @@
         /* home: intro beside the video, albums full width,
            clanking and dispatch side by side underneath */
         #page-home:not([hidden]) {
-          display: grid; grid-template-columns: repeat(12, 1fr);
+          display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
           column-gap: 32px;
         }
         #page-home .hero { grid-column: 1 / 6; }
@@ -492,7 +505,7 @@
 
         /* archives: weeks two across instead of one long stack */
         .archive-page:not([hidden]) {
-          display: grid; grid-template-columns: 1fr 1fr;
+          display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 56px 64px; margin-top: 48px;
         }
         .archive-page .week, .archive-page .week:first-child { margin-top: 0; }
@@ -519,15 +532,15 @@
         header nav a { font-size: clamp(13px, 4vw, 15px); padding: 12px 0; margin: -8px 0; }
         main { padding-top: 52px; }
         section { margin-top: 64px; }
-        .albums { grid-template-columns: repeat(3, 1fr); }
+        .albums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         /* use cases stack on a phone, still indented under fw/r */
         #page-work .usecases-label { margin-left: 20px; }
-        #page-work .usecases { grid-template-columns: 1fr; gap: 28px; margin-left: 20px; }
+        #page-work .usecases { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-left: 20px; }
         #page-work .previous-icons { gap: 16px 36px; }
         figure.photo-row .photos { gap: 8px; }
         .more a, .back a { display: inline-block; padding: 10px 0; margin: -10px 0; }
         /* contact: name/email stack, send goes full width */
-        #page-contact .form-row { grid-template-columns: 1fr; gap: 0; }
+        #page-contact .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
         #page-contact .form-row .field + .field { margin-top: 28px; }
         #page-contact .send { width: 100%; padding: 16px 24px; }
         .pager a { padding: 12px 10px; margin: -8px -10px; }
