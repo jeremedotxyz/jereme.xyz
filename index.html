@@ -367,8 +367,10 @@
       }
       .lightbox img[hidden], .lightbox video[hidden] { display: none; }
       /* the expanded video is for watching, not for clicking
-         away — its own controls, sound on, normal cursor */
-      .lightbox video { background: var(--line); cursor: auto; }
+         away — no native controls, so no scrubbing line flashes
+         over it when it starts; click it (or the pause word
+         below) to pause and resume, sound on */
+      .lightbox video { background: var(--line); cursor: pointer; }
       .lightbox-controls { display: flex; gap: 8px 28px; }
       .lightbox-controls button {
         font: inherit; font-size: 15px; color: var(--gray);
@@ -969,10 +971,11 @@
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="enlarged photo">
       <figure>
         <img id="lightbox-img" alt="" />
-        <video id="lightbox-video" controls playsinline preload="metadata" hidden></video>
+        <video id="lightbox-video" playsinline preload="metadata" hidden></video>
       </figure>
       <div class="lightbox-controls">
         <button type="button" id="lightbox-prev">previous</button>
+        <button type="button" id="lightbox-playpause" hidden>pause</button>
         <button type="button" id="lightbox-close">close</button>
         <button type="button" id="lightbox-next">next</button>
       </div>
@@ -1132,14 +1135,18 @@
          see it large. previous / next walk the whole grid in
          order, photos and videos together, whichever one you
          started on. photos show as before; videos play here
-         with sound and controls (in the grid they only loop
-         muted). close, esc, or a click outside the video puts
-         it back, and stepping away from a video stops it. */
+         with sound (in the grid they only loop muted) and no
+         native controls — the browser's scrubbing line flashing
+         over the start made them look like screen recordings.
+         click the video, or the pause word under it, to pause
+         and resume. close, esc, or a click outside the video
+         puts it back, and stepping away from a video stops it. */
       (function () {
         var box = document.getElementById("lightbox");
         var img = document.getElementById("lightbox-img");
         var video = document.getElementById("lightbox-video");
         var closeBtn = document.getElementById("lightbox-close");
+        var playPauseBtn = document.getElementById("lightbox-playpause");
         var group = [];
         var index = 0;
         var lastThumb = null;
@@ -1165,11 +1172,13 @@
             img.hidden = true;
             img.removeAttribute("src");
             video.hidden = false;
+            playPauseBtn.hidden = false;
             box.setAttribute("aria-label", "enlarged video");
             video.setAttribute("aria-label", thumbVideo.getAttribute("aria-label") || "");
-            var poster = thumbVideo.getAttribute("poster");
-            if (poster) video.setAttribute("poster", poster);
-            else video.removeAttribute("poster");
+            /* no poster here: the grid poster is a mid-video
+               frame, and flashing it before the start is another
+               quick spot that isn't the video */
+            video.removeAttribute("poster");
             video.src = thumb.getAttribute("href");
             /* the click that got here is the permission slip:
                sound on, full volume, no loop — watch it, then
@@ -1182,6 +1191,7 @@
           } else {
             stopVideo();
             video.hidden = true;
+            playPauseBtn.hidden = true;
             img.hidden = false;
             box.setAttribute("aria-label", "enlarged photo");
             var thumbImg = thumb.querySelector("img");
@@ -1242,9 +1252,31 @@
         closeBtn.addEventListener("click", function (e) {
           e.stopPropagation(); close();
         });
-        /* clicking the video itself is for its controls —
-           play, pause, scrub, volume — not for closing */
-        video.addEventListener("click", function (e) { e.stopPropagation(); });
+        /* pause / resume without native controls: click the
+           video or the word under it; a finished video starts
+           over. the word always says what a click will do. */
+        function syncPlayPause() {
+          playPauseBtn.textContent = video.ended ? "replay" :
+            (video.paused ? "play" : "pause");
+        }
+        function toggleVideo() {
+          if (video.ended) video.currentTime = 0;
+          if (video.paused || video.ended) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else video.pause();
+        }
+        video.addEventListener("play", syncPlayPause);
+        video.addEventListener("pause", syncPlayPause);
+        video.addEventListener("ended", syncPlayPause);
+        playPauseBtn.addEventListener("click", function (e) {
+          e.stopPropagation(); toggleVideo();
+        });
+        /* clicking the video itself pauses/resumes it —
+           it never closes the lightbox */
+        video.addEventListener("click", function (e) {
+          e.stopPropagation(); toggleVideo();
+        });
         box.addEventListener("click", close);
         document.addEventListener("keydown", function (e) {
           if (box.hidden) return;
@@ -1252,9 +1284,6 @@
             /* esc in fullscreen just leaves fullscreen */
             if (!document.fullscreenElement) close();
           }
-          /* arrows on the focused video scrub it; anywhere
-             else they walk the carousel */
-          else if (e.target === video) return;
           else if (e.key === "ArrowLeft") step(-1);
           else if (e.key === "ArrowRight") step(1);
         });
