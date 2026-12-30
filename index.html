@@ -104,7 +104,8 @@
       }
       /* home section heads — same type, black to set them apart */
       #page-home h2 { color: var(--ink); }
-      /* clanking / dispatch heads sit above their entries, not under them */
+      /* listening / clanking / dispatch heads: one size, above their entries */
+      #page-home section[aria-label="now listening"] h2,
       #page-home section[aria-label="currently clanking"] h2,
       #page-home section[aria-label="dispatch, occasionally"] h2 {
         font-size: 22px; letter-spacing: -0.015em; margin-bottom: 16px;
