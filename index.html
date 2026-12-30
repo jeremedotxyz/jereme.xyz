@@ -100,6 +100,7 @@
       img { display: block; max-width: 100%; height: auto; }
       .skip { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--ink); color: var(--paper); z-index: 30; }
       .skip:focus { width: auto; height: auto; margin: 0; clip-path: none; left: 12px; top: 12px; padding: 10px 16px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
       /* one column, centered on the page — text stays left-aligned
          inside it. wide enough that desktop reads as desktop, not
@@ -372,6 +373,46 @@
       .prose p strong { color: var(--ink); font-weight: 500; }
       .prose p:first-child { margin-top: 0; }
 
+      /* contact: just a normal form. name, email, subject,
+         message, send. the snark lives in the labels, nowhere
+         else — no numbered lines, no pills, no progress bar. */
+      #page-contact .contact-form { margin-top: 48px; max-width: 640px; }
+      #page-contact .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      #page-contact .field { margin-top: 28px; }
+      #page-contact .form-row .field { margin-top: 0; }
+      #page-contact .field label {
+        display: block; font-size: 15px; font-weight: 500; margin-bottom: 8px;
+      }
+      #page-contact .field input,
+      #page-contact .field textarea {
+        display: block; width: 100%; padding: 13px 14px;
+        font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink);
+        background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+        transition: border-color 0.2s ease;
+      }
+      #page-contact .field textarea { resize: vertical; min-height: 168px; }
+      #page-contact .field input::placeholder,
+      #page-contact .field textarea::placeholder { color: var(--faint); }
+      #page-contact .field input:focus,
+      #page-contact .field textarea:focus { outline: none; border-color: var(--ink); }
+      #page-contact .field [aria-invalid="true"] { border-color: var(--ink); border-width: 2px; }
+      #page-contact .send-row { margin-top: 36px; }
+      #page-contact .send {
+        font: inherit; font-size: 16px; font-weight: 500;
+        color: var(--paper); background: var(--ink); border: 1px solid var(--ink);
+        border-radius: 999px; padding: 14px 32px; cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+      #page-contact .send:hover { opacity: 0.82; }
+      #page-contact .send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      #page-contact .send-note { margin-top: 16px; color: var(--gray); font-size: 14px; }
+      #page-contact .fallback { margin-top: 40px; font-size: 15px; color: var(--gray); }
+      #page-contact .fallback a {
+        color: var(--ink); text-decoration: underline; text-underline-offset: 4px;
+        text-decoration-color: var(--faint); overflow-wrap: anywhere;
+      }
+      #page-contact .fallback a:hover { text-decoration-color: var(--ink); }
+
       /* about: the long story — same type as the rest of the site.
          one size throughout: 17px / 1.55, matching body, .blurb,
          and .prose on the other pages. no larger first paragraph,
@@ -456,11 +497,9 @@
         }
         .archive-page .week, .archive-page .week:first-child { margin-top: 0; }
 
-        /* contact: one column, top to bottom like about — the
-           door first, what to send underneath, never beside it.
-           text spreads across the whole column. */
-        #page-contact .lede,
-        #page-contact .prose p { max-width: none; }
+        /* contact: one column like about; the form keeps a
+           normal form width instead of stretching full page */
+        #page-contact .contact-form { margin-top: 56px; }
 
         /* footer: socials left, address right, one line */
         footer {
@@ -487,6 +526,10 @@
         #page-work .previous-icons { gap: 16px 36px; }
         figure.photo-row .photos { gap: 8px; }
         .more a, .back a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+        /* contact: name/email stack, send goes full width */
+        #page-contact .form-row { grid-template-columns: 1fr; gap: 0; }
+        #page-contact .form-row .field + .field { margin-top: 28px; }
+        #page-contact .send { width: 100%; padding: 16px 24px; }
         .pager a { padding: 12px 10px; margin: -8px -10px; }
         footer { padding-top: 56px; }
         .socials ul { gap: 2px; margin-left: -10px; }
@@ -494,7 +537,9 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        body, .theme-switch .track, .theme-switch .knob { transition: none; }
+        body, .theme-switch .track, .theme-switch .knob,
+        #page-contact .field input, #page-contact .field textarea,
+        #page-contact .send { transition: none; }
       }
     </style>
     <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}.theme-switch{display:none}</style></noscript>
@@ -715,20 +760,39 @@
       <!-- ============ CONTACT ============ -->
       <div class="page" data-page="contact" id="page-contact" hidden>
         <section aria-label="contact">
-          <h1>bring the <span class="dim">half-formed</span> thing.</h1>
-          <p class="lede">a rough brief, a broken workflow, a field problem, or the sentence that refuses to become clear is enough to begin.</p>
-          <p class="note" style="margin-top:36px"><a href="mailto:jeremedotxyz@gmail.com" aria-label="email jeremedotxyz@gmail.com">here&rsquo;s</a> the front door.</p>
-        </section>
+          <h1>contact.</h1>
+          <p class="lede">no pitch decks. no mass outreach dressed up as a personal note.</p>
 
-        <section aria-label="what to send">
-          <h2>send</h2>
-          <div class="prose">
-            <p>the problem in plain language. links, photos, or documents that show the actual thing. constraints — place, weather, hardware, deadline, budget shape. what &ldquo;working&rdquo; would look like, even roughly.</p>
-            <p>not pitch decks with no problem in them, and not mass outreach dressed up as a personal note.</p>
-            <p>i read everything that comes through the front door, and reply when there is something useful to say. no timeframe promised — a promise i cannot keep is just furniture.</p>
-          </div>
-        </section>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="field-name">your name</label>
+                <input id="field-name" name="name" type="text" autocomplete="name" placeholder="who&rsquo;s asking" />
+              </div>
+              <div class="field">
+                <label for="field-email">your email</label>
+                <input id="field-email" name="email" type="email" autocomplete="email" placeholder="a real one, ideally" />
+              </div>
+            </div>
 
+            <div class="field">
+              <label for="field-subject">what&rsquo;s this about</label>
+              <input id="field-subject" name="subject" type="text" placeholder="broken thing, rough idea, actual work" />
+            </div>
+
+            <div class="field">
+              <label for="field-message">the message</label>
+              <textarea id="field-message" name="message" rows="7" placeholder="say the thing. rough is fine. vague is not."></textarea>
+            </div>
+
+            <div class="send-row">
+              <button type="submit" class="send">send it</button>
+            </div>
+            <p class="send-note" id="form-status" aria-live="polite">opens your mail app with this filled in. nothing sends until you hit send there.</p>
+          </form>
+
+          <p class="fallback">or just email <a href="mailto:jeremedotxyz@gmail.com">jeremedotxyz@gmail.com</a></p>
+        </section>
       </div>
     </main>
 
@@ -995,6 +1059,56 @@
         }
         if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
         else if (mq.addListener) mq.addListener(onSystemChange);
+      })();
+    </script>
+    <script>
+      /* contact: plain form, no backend — send composes the
+         message and hands it to the visitor's mail app. */
+      (function () {
+        var form = document.getElementById("contact-form");
+        if (!form) return;
+        var status = document.getElementById("form-status");
+        var statusDefault = status.textContent;
+
+        function value(id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : "";
+        }
+        function complain(id, text) {
+          var el = document.getElementById(id);
+          el.setAttribute("aria-invalid", "true");
+          status.textContent = text;
+          el.focus();
+          return false;
+        }
+        ["field-name", "field-email", "field-subject", "field-message"].forEach(function (id) {
+          document.getElementById(id).addEventListener("input", function () {
+            this.removeAttribute("aria-invalid");
+            status.textContent = statusDefault;
+          });
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = value("field-name");
+          var email = value("field-email");
+          var subject = value("field-subject");
+          var message = value("field-message");
+          if (!message) return complain("field-message", "you forgot the actual message.");
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return complain("field-email", "that email looks made up.");
+          }
+          var lines = [message, ""];
+          if (name) lines.push("\u2014 " + name);
+          if (email) lines.push(email);
+          var mail = document.createElement("a");
+          mail.href = "mailto:jeremedotxyz@gmail.com" +
+            "?subject=" + encodeURIComponent((subject || "hello") + " — sent from jereme.xyz 🏴‍☠️🏴‍☠️🏴‍☠️") +
+            "&body=" + encodeURIComponent(lines.join("\n"));
+          document.body.appendChild(mail);
+          mail.click();
+          document.body.removeChild(mail);
+        });
       })();
     </script>
   </body>
