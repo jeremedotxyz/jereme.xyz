@@ -234,11 +234,26 @@
       #page-work .previous-icons .icon-meta { width: 40px; }
       #page-work .previous-icons .icon-amazon { width: 40px; }
       #page-work .previous-icons .icon-exxonmobil { width: 148px; }
-      /* listening / clanking / dispatch heads: one size, above their entries */
+      /* listening / clanking / dispatch heads: one size, above their
+         entries. auto-sized: the type scales with the column so the
+         whole title, date included, always sits on one line whatever
+         the device — full 22px once there's room for it, easing down
+         on narrower screens instead of wrapping to a second line.
+         cqw sizes it against the section itself; the vw line above
+         it is the fallback for anything that doesn't speak
+         container units. */
+      #page-home section[aria-label="now listening"],
+      #page-home section[aria-label="currently clanking"],
+      #page-home section[aria-label="dispatch, occasionally"] {
+        container-type: inline-size;
+      }
       #page-home section[aria-label="now listening"] h2,
       #page-home section[aria-label="currently clanking"] h2,
       #page-home section[aria-label="dispatch, occasionally"] h2 {
-        font-size: 22px; letter-spacing: -0.015em; margin-bottom: 16px;
+        font-size: min(calc(4.25vw - 1px), 22px);
+        font-size: min(4.7cqw, 22px);
+        letter-spacing: -0.015em; margin-bottom: 16px;
+        white-space: nowrap;
       }
       .note { margin-top: 16px; font-size: 15px; color: var(--faint); }
       .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
