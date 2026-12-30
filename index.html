@@ -141,6 +141,11 @@
         padding: 4px 0; white-space: nowrap;
       }
       nav a:hover { color: var(--ink); }
+      /* home only shows in the menu when you're not already
+         there — no point linking to the page you're on. the
+         router stamps the current route on body, so this
+         follows along on every page change. */
+      body[data-route="home"] header nav a[data-route="home"] { display: none; }
       nav [aria-current="page"] {
         color: var(--ink);
         text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
@@ -575,7 +580,7 @@
         #page-contact .send { transition: none; }
       }
     </style>
-    <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}.theme-switch{display:none}</style></noscript>
+    <noscript><style>.page[hidden],.archive-page[hidden]{display:block}.pager{display:none}.theme-switch{display:none}body[data-route="home"] header nav a[data-route="home"]{display:inline}</style></noscript>
   </head>
   <body data-route="home">
     <a class="skip" href="#main">skip to content</a>
