@@ -105,6 +105,8 @@
       /* home section heads — same type, black to set them apart */
       #page-home h2 { color: var(--ink); }
       .note { margin-top: 16px; font-size: 15px; color: var(--faint); }
+      .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      .note a:hover { text-decoration-thickness: 2px; }
       .more { margin-top: 28px; font-size: 15px; }
       .more a { color: var(--gray); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
       .more a:hover { color: var(--ink); text-decoration-color: var(--ink); }
@@ -175,12 +177,6 @@
       .prose p strong { color: var(--ink); font-weight: 500; }
       .prose p:first-child { margin-top: 0; }
 
-      .email {
-        display: inline-block; margin-top: 8px;
-        font-size: clamp(20px, 4.5vw, 28px); font-weight: 500; letter-spacing: -0.015em;
-        text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px;
-        word-break: break-all;
-      }
       /* socials: the actual logos, all black, one left-aligned row in the footer — same on every page */
       .socials { margin-top: 0; }
       .socials ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-left: -6px; }
@@ -355,8 +351,7 @@
         <section aria-label="contact">
           <h1>bring the <span class="dim">half-formed</span> thing.</h1>
           <p class="lede">a rough brief, a broken workflow, a field problem, or the sentence that refuses to become clear is enough to begin.</p>
-          <p style="margin-top:36px"><a class="email" href="mailto:jeremedotxyz@gmail.com">jeremedotxyz@gmail.com</a></p>
-          <p class="note">that&rsquo;s the front door. there isn&rsquo;t another one.</p>
+          <p class="note" style="margin-top:36px"><a href="mailto:jeremedotxyz@gmail.com" aria-label="email jeremedotxyz@gmail.com">here&rsquo;s</a> the front door.</p>
         </section>
 
         <section aria-label="what to send">
