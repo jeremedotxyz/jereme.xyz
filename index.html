@@ -37,6 +37,7 @@
         color-scheme: light;
         --paper: #ffffff;
         --ink: #111111;
+        --ink-strong: #000000;
         --gray: #6e6e73;
         --faint: #a1a1a6;
         --line: #e6e6e8;
@@ -55,6 +56,7 @@
           color-scheme: dark;
           --paper: #000000;
           --ink: #f5f5f7;
+          --ink-strong: #ffffff;
           --gray: #a1a1a6;
           --faint: #86868b;
           --line: #2c2c2e;
@@ -69,6 +71,7 @@
         color-scheme: dark;
         --paper: #000000;
         --ink: #f5f5f7;
+        --ink-strong: #ffffff;
         --gray: #a1a1a6;
         --faint: #86868b;
         --line: #2c2c2e;
@@ -351,6 +354,10 @@
          and .prose on the other pages. no larger first paragraph,
          signoff, or smaller fade line. ink instead of gray so
          eighteen paragraphs hold up. */
+      /* about title: "the reasons" true black on white / true
+         white on black, only "why." grey — same black/grey
+         split as the other page titles. */
+      #page-about h1 { color: var(--ink-strong); }
       #page-about .story { margin-top: 40px; }
       #page-about .story p {
         margin-top: 24px; color: var(--ink);
@@ -547,7 +554,7 @@
       <!-- ============ ABOUT ============ -->
       <div class="page" data-page="about" id="page-about" hidden>
         <section aria-label="about">
-          <h1>the reasons why.</h1>
+          <h1>the reasons <span class="grey">why.</span></h1>
           <div class="story">
             <p>I&rsquo;m a SoCal kid. Born there, raised there, shaped by it in ways my therapist and I are still mapping out. Never &ldquo;cali&rdquo; - that word&rsquo;s for people who saw the place in a movie. Packed it all up in March of 2020 and traded the freeways for fir trees. Now I live in the PNW, where the weather has opinions, the trees are old enough to know better, and the silence is loud enough that you can actually hear yourself think - which is the best part.</p>
             <p>Four ventures now, all running out of the same desk in downtown Vancouver. Not Canada, the other one. The block has range: an overpriced pizza shop named after the almighty hairy creature of the woods on one side, the witch shop on the other - where, for the record, I once overheard a lady asking, very seriously, for a potion to help her get laid. True story. Nothing against witches, by the way. Know a few. Haven&rsquo;t met a bad one yet.</p>
