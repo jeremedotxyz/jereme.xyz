@@ -110,7 +110,7 @@
       h1, h2, h3, p, ol, ul, figure, figcaption { margin: 0; }
       ol, ul { padding: 0; list-style: none; }
       img { display: block; max-width: 100%; height: auto; }
-      .skip { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--ink); color: var(--paper); z-index: 30; }
+      .skip { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--ink); color: var(--paper); z-index: 30; }
       .skip:focus { width: auto; height: auto; margin: 0; clip-path: none; left: 12px; top: 12px; padding: 10px 16px; }
       .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -419,12 +419,6 @@
       #page-contact .send:hover { opacity: 0.82; }
       #page-contact .send:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
       #page-contact .send-note { margin-top: 16px; color: var(--gray); font-size: 14px; }
-      #page-contact .fallback { margin-top: 40px; font-size: 15px; color: var(--gray); }
-      #page-contact .fallback a {
-        color: var(--ink); text-decoration: underline; text-underline-offset: 4px;
-        text-decoration-color: var(--faint); overflow-wrap: anywhere;
-      }
-      #page-contact .fallback a:hover { text-decoration-color: var(--ink); }
 
       /* about: the long story — same type as the rest of the site.
          one size throughout: 17px / 1.55, matching body, .blurb,
@@ -803,8 +797,6 @@
             </div>
             <p class="send-note" id="form-status" aria-live="polite">opens your mail app with this filled in. nothing sends until you hit send there.</p>
           </form>
-
-          <p class="fallback">or just email <a href="mailto:jeremedotxyz@gmail.com">jeremedotxyz@gmail.com</a></p>
         </section>
       </div>
     </main>
