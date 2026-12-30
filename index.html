@@ -101,12 +101,15 @@
       .skip { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--ink); color: var(--paper); z-index: 30; }
       .skip:focus { width: auto; height: auto; margin: 0; clip-path: none; left: 12px; top: 12px; padding: 10px 16px; }
 
-      /* one left column — not centered, not crowded */
+      /* one column, centered on the page — text stays left-aligned
+         inside it, so desktop gets even margins instead of the
+         whole column hugging the left edge. on phones the column
+         is full-width and nothing changes. */
       .col {
         max-width: 800px;
-        margin: 0;
-        padding-left: max(clamp(24px, 9vw, 140px), env(safe-area-inset-left, 0px));
-        padding-right: max(24px, env(safe-area-inset-right, 0px));
+        margin: 0 auto;
+        padding-left: max(clamp(24px, 5vw, 40px), env(safe-area-inset-left, 0px));
+        padding-right: max(clamp(24px, 5vw, 40px), env(safe-area-inset-right, 0px));
       }
 
       /* nav: plain text, left, one line — never wraps.
