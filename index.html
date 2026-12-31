@@ -145,10 +145,11 @@
          no point linking to where you already are. the router
          stamps the current route on body, so this follows along
          on every page change. archives isn't in the menu to
-         begin with, so from there all five show. */
+         begin with, so from there all six show. */
       body[data-route="home"] header nav a[data-route="home"],
       body[data-route="work"] header nav a[data-route="work"],
       body[data-route="notes"] header nav a[data-route="notes"],
+      body[data-route="updates"] header nav a[data-route="updates"],
       body[data-route="about"] header nav a[data-route="about"],
       body[data-route="contact"] header nav a[data-route="contact"] { display: none; }
       nav [aria-current="page"] {
@@ -186,6 +187,8 @@
       .theme-switch .icon-moon { color: var(--moon); }
 
       main { padding-top: 72px; }
+      /* main only ever takes focus from the skip link */
+      main:focus { outline: none; }
       .page[hidden] { display: none; }
 
       h1 {
@@ -221,10 +224,15 @@
       .blurb strong { color: var(--ink); font-weight: 500; }
       /* notes: description under the heading — smaller than the
          heading, same grey and measure as the other descriptions */
-      #page-notes .notes-desc {
+      #page-notes .notes-desc,
+      #page-updates .updates-desc {
         margin-top: 20px; font-size: 16px; line-height: 1.55;
         color: var(--gray); max-width: 32em;
       }
+      /* updates: same rows as beep boop / dispatch on home,
+         capped at the notes gallery width so the hairlines
+         don't stretch the whole desktop page */
+      #page-updates .rows { margin-top: 48px; max-width: 760px; }
       /* work: the pdfs are fw/r use cases, not other employers — so
          they don't get the full-width row treatment the rest of the
          site uses. one indented block under the blurb, labelled,
@@ -562,11 +570,11 @@
       @media (max-width: 600px) {
         body { font-size: 16px; }
         header { padding-top: 28px; column-gap: 10px; }
-        header nav { gap: 6px 12px; }
+        header nav { gap: 6px 11px; }
         /* thumb-sized tap targets, same visual spacing. type eases
            down a hair on the narrowest phones so the menu links
            and the switch always fit on the one line. */
-        header nav a { font-size: clamp(13px, 4vw, 15px); padding: 12px 0; margin: -8px 0; }
+        header nav a { font-size: clamp(12.5px, 3.8vw, 15px); padding: 12px 0; margin: -8px 0; }
         main { padding-top: 52px; }
         section { margin-top: 64px; }
         .albums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -586,6 +594,13 @@
         .socials a { padding: 10px; }
       }
 
+      /* the narrowest phones: menu and switch still share
+         the one line, with a little air between them */
+      @media (max-width: 340px) {
+        header nav { gap: 6px 8px; }
+        header nav a { font-size: 12px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         body, .theme-switch .track, .theme-switch .knob,
         #page-contact .field input, #page-contact .field textarea,
@@ -602,6 +617,7 @@
         <a href="#home" data-route="home">home</a>
         <a href="#work" data-route="work">work</a>
         <a href="#notes" data-route="notes">notes</a>
+        <a href="#updates" data-route="updates">updates</a>
         <a href="#about" data-route="about">about</a>
         <a href="#contact" data-route="contact">contact</a>
       </nav>
@@ -614,7 +630,7 @@
       </button>
     </header>
 
-    <main id="main" class="col">
+    <main id="main" class="col" tabindex="-1">
       <!-- ============ HOME ============ -->
       <div class="page" data-page="home" id="page-home">
         <section class="hero" aria-label="introduction">
@@ -845,6 +861,18 @@
         </section>
       </div>
 
+      <!-- ============ UPDATES ============ -->
+      <div class="page" data-page="updates" id="page-updates" hidden>
+        <section aria-label="updates">
+          <h1>updates, <span class="dim">when there&rsquo;s news.</span></h1>
+          <p class="updates-desc">what changed, when it changed, and why anyone should care &mdash; in that order, no press release voice.</p>
+
+          <ul class="rows">
+            <li><div class="row"><span class="t">2026.</span><span class="d">i&rsquo;m not actually sure if i&rsquo;m allowed to talk about what happened yet, tbh. more soon.</span><span class="m"><time datetime="2026-12-30">12.30.26</time></span></div></li>
+          </ul>
+        </section>
+      </div>
+
       <!-- ============ ABOUT ============ -->
       <div class="page" data-page="about" id="page-about" hidden>
         <section aria-label="about">
@@ -986,11 +1014,12 @@
 
     <script>
       (function () {
-        var routes = ["home", "work", "notes", "about", "contact", "archives"];
+        var routes = ["home", "work", "notes", "updates", "about", "contact", "archives"];
         var titles = {
           home: "jereme.xyz",
           work: "work — jereme.xyz",
           notes: "notes — jereme.xyz",
+          updates: "updates — jereme.xyz",
           about: "about — jereme.xyz",
           contact: "contact — jereme.xyz",
           archives: "archives — jereme.xyz"
@@ -1057,8 +1086,8 @@
         }
         var pendingAlbum = null;
         var lastPagePath = null;
-        /* one GA page_view per page shown (home, work, notes, about,
-           contact, archives/N) — duplicates from re-clicks are skipped */
+        /* one GA page_view per page shown (home, work, notes, updates,
+           about, contact, archives/N) — duplicates from re-clicks are skipped */
         function trackPageView(route) {
           if (typeof gtag !== "function") return;
           var path = route === "home" ? "/" : "/#" + route;
@@ -1129,7 +1158,20 @@
           if (window.location.hash === "#" + route) show(route);
           else window.location.hash = route;
         });
-        window.addEventListener("hashchange", function () { show(current()); });
+        /* skip link: jump to the content without touching the
+           hash — "#main" isn't a route, and letting it land in
+           the hash would bounce the router back home */
+        var skip = document.querySelector(".skip");
+        if (skip) skip.addEventListener("click", function (e) {
+          e.preventDefault();
+          var main = document.getElementById("main");
+          main.focus({ preventScroll: true });
+          main.scrollIntoView();
+        });
+        window.addEventListener("hashchange", function () {
+          if (window.location.hash === "#main") return;
+          show(current());
+        });
         show(current());
       })();
     </script>
