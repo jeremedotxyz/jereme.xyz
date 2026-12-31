@@ -308,16 +308,18 @@
       figure.photo video { aspect-ratio: 16 / 9; background: var(--line); }
       figure.photo figcaption { margin-top: 12px; font-size: 14px; color: var(--faint); }
 
-      /* notes gallery: stills and videos interspersed, three
-         across on a phone, wrapping as needed; on desktop the
-         rows go five across and spread the full width of the
-         column (see the desktop block below). click a still or
-         a video to expand it in the lightbox; in the grid the
-         videos just loop muted, and the sound only comes on
-         once one is expanded. */
+      /* notes gallery: stills and videos interspersed. every
+         row holds the same amount, whatever the screen: four
+         across below desktop — twenty pieces, five full rows,
+         no short row left over — and five across on desktop,
+         spread the full width of the column (see the desktop
+         block below). click a still or a video to expand it
+         in the lightbox; in the grid the videos just loop
+         muted, and the sound only comes on once one is
+         expanded. */
       figure.photo-row { margin-top: 56px; }
       figure.photo-row .photos {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px; max-width: 760px;
       }
       .photo-thumb { display: block; cursor: zoom-in; aspect-ratio: 3 / 4; }
@@ -330,12 +332,13 @@
       }
       /* notes playlists / audiobooks / podcasts: their own rows
          under the gallery, square covers like the albums on home.
-         five across on desktop (see the desktop block below —
-         playlists and audiobooks one full row, podcasts two),
-         three across wrapping on a phone, same as the albums
-         and the photo gallery. the row runs at 75% width so
-         the covers sit at three-quarter size — headings and
-         captions keep their size, the grid just ends short of
+         five across at every size, so every row is full —
+         playlists and audiobooks one row of five, podcasts two —
+         on a phone the covers just shrink to fit. below desktop
+         the row runs the full width of the column so five covers
+         and their captions stay readable; on desktop it runs at
+         75% width (see the desktop block below) so the covers
+         sit at three-quarter size and the grid ends short of
          the right edge. */
       .playlists-section { margin-top: 72px; max-width: 760px; }
       #page-notes .playlists-section h2 {
@@ -343,8 +346,8 @@
       }
       .playlists-desc { font-size: 16px; line-height: 1.55; color: var(--gray); max-width: 32em; }
       .playlists-row {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px 15px; margin-top: 24px; width: 75%;
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px 15px; margin-top: 24px;
         align-items: start;
       }
       .playlists-row li { min-width: 0; }
@@ -361,10 +364,24 @@
       .playlist-card .cap { display: block; margin-top: 10px; }
       .playlist-card .t { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
       .playlist-card .m { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); }
+      /* phone: five covers across a ~390px screen leaves each
+         one about 64px wide, so the captions step down with
+         them and long titles / names clip to a few lines
+         instead of stretching their row taller than the rest.
+         the full title and name stay in each card's label. */
       @media (max-width: 600px) {
-        .playlists-row { gap: 20px 6px; }
-        .playlist-card .t { font-size: 13px; }
-        .playlist-card .m { font-size: 12px; }
+        .playlists-row { gap: 18px 6px; }
+        .playlist-card .cap { margin-top: 7px; }
+        .playlist-card .t {
+          font-size: 11.5px; line-height: 1.3;
+          display: -webkit-box; -webkit-box-orient: vertical;
+          -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+        }
+        .playlist-card .m {
+          font-size: 11px; line-height: 1.3;
+          display: -webkit-box; -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+        }
       }
       /* enlarged photo: white room, plain words, nothing else */
       .lightbox[hidden] { display: none; }
@@ -545,8 +562,8 @@
         #page-work .usecases { gap: 44px 56px; }
 
         /* notes: five across, spread across the full column
-           instead of three big thumbnails with dead space on
-           the right; click one to expand it */
+           instead of stopping at the 760px cap with dead space
+           on the right; click one to expand it */
         figure.photo-row { margin-top: 64px; }
         figure.photo-row .photos {
           grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -555,14 +572,13 @@
 
         /* notes playlists / audiobooks / podcasts: five across
            like the photos, spreading with the column instead of
-           stopping at the old 760px cap — but the row still
-           runs at 75% width, so five covers fit the row and
-           each one lands smaller than the old three-across
-           size, not bigger. podcasts wrap to a second row. */
+           stopping at the old 760px cap — but the row runs at
+           75% width here, so the covers sit at three-quarter
+           size. podcasts wrap to a second full row. */
         .playlists-section { max-width: none; }
         .playlists-row {
           grid-template-columns: repeat(5, minmax(0, 1fr));
-          gap: 28px 15px;
+          gap: 28px 15px; width: 75%;
         }
 
         /* about: one free-flowing essay across the whole page,
