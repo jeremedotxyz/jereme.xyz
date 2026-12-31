@@ -7,15 +7,7 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <meta name="description" content="jereme.xyz — robots, systems, objects, and places." />
-    <link rel="icon" href="favicon.svg?v=20261230" type="image/svg+xml" />
-    <link rel="icon" href="favicon-32.png?v=20261230" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261230" />
-    <link rel="canonical" href="https://jereme.xyz/" />
-    <meta property="og:title" content="jereme.xyz" />
-    <meta property="og:description" content="jereme.xyz — robots, systems, objects, and places." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jereme.xyz/" />
-    <meta property="og:image" content="https://jereme.xyz/og-image.jpg" />
+    <link rel="icon" href="data:," />
     <title>jereme.xyz</title>
     <!-- Google Analytics (GA4) — same measurement ID as live jereme.xyz.
          send_page_view is off here; the router below fires one page_view
@@ -335,9 +327,12 @@
         aspect-ratio: 3 / 4; object-fit: cover;
         background: var(--line);
       }
-      /* notes playlists: their own row under the gallery,
-         square covers like the albums on home, three across
-         on desktop and phone alike. */
+      /* notes playlists / audiobooks / podcasts: their own rows
+         under the gallery, square covers like the albums on home,
+         three across on desktop and phone alike. the row runs at
+         75% width (gaps scaled to match) so the covers sit at
+         three-quarter size — headings and captions keep their
+         size, the grid just ends short of the right edge. */
       .playlists-section { margin-top: 72px; max-width: 760px; }
       #page-notes .playlists-section h2 {
         font-size: 22px; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 8px;
@@ -345,17 +340,25 @@
       .playlists-desc { font-size: 16px; line-height: 1.55; color: var(--gray); max-width: 32em; }
       .playlists-row {
         display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px; margin-top: 24px;
+        gap: 15px; margin-top: 24px; width: 75%;
+        align-items: start;
       }
-      .playlist-card { display: block; text-decoration: none; }
-      .playlist-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+      .playlists-row li { min-width: 0; }
+      .playlist-card { display: block; text-decoration: none; min-width: 0; }
+      /* square cover, always: explicit 1 / 1 ratio and height
+         reset so no grid stretch or inherited height can pull
+         the art into a tall rectangle and crop the sides */
+      .playlist-card img {
+        display: block; width: 100%; height: auto;
+        aspect-ratio: 1 / 1; object-fit: cover;
+      }
       .playlist-card:hover img { opacity: 0.85; }
       .playlist-card:hover .t { text-decoration: underline; text-underline-offset: 4px; }
       .playlist-card .cap { display: block; margin-top: 10px; }
       .playlist-card .t { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; }
       .playlist-card .m { display: block; margin-top: 2px; font-size: 13px; color: var(--faint); }
       @media (max-width: 600px) {
-        .playlists-row { gap: 8px; }
+        .playlists-row { gap: 6px; }
         .playlist-card .t { font-size: 13px; }
         .playlist-card .m { font-size: 12px; }
       }
@@ -393,7 +396,7 @@
         display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 24px 14px; margin-top: 20px;
       }
-      .album img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+      .album img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
       .album figcaption { margin-top: 10px; }
       a.album { display: block; text-decoration: none; }
       a.album .cap { display: block; margin-top: 10px; }
